@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ศึกการ์ดดวล</title>
-<meta name="claude:search" content="เกมการ์ดต่อสู้ 1 ต่อ 1 แนวแฟนตาซีดาบและเวทมนตร์ เล่นออนไลน์กับเพื่อนผ่านรหัสห้อง หรือฝึกกับบอท เลือกฮีโร่ที่มีสกิลพิเศษ จัดเด็ค 15 ใบจากการ์ด 30 ใบ แล้วผลัดกันลงการ์ดโจมตี ป้องกัน ใส่พิษ ฟื้นพลัง มีจับเวลาเทิร์น เสียงเอฟเฟกต์ และนับสกอร์ในห้อง คล้าย Slay the Spire หรือ Hearthstone แบบย่อ โทนมืดม่วงทอง เล่นได้ทั้งมือถือและคอม">
+<meta name="claude:search" content="เกมการ์ดต่อสู้ 1 ต่อ 1 แนวแฟนตาซีดาบและเวทมนตร์ เล่นออนไลน์กับเพื่อนผ่านรหัสห้อง หรือฝึกกับบอท เลือกฮีโร่ที่มีสกิลและท่าไม้ตาย จัดเด็ค 15 ใบจากการ์ด 45 ใบ ลงการ์ดธาตุเดียวกันต่อกันเป็นคอมโบ มีอีเวนต์สนามสุ่ม เอฟเฟกต์โจมตี อีโมตโต้ตอบ จับเวลาเทิร์น และนับสกอร์ในห้อง คล้าย Slay the Spire หรือ Hearthstone แบบย่อ โทนมืดม่วงทอง">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +37,13 @@ input{font:inherit;font-size:16px;color:var(--ink);background:#120e1a;border:1px
 .card .nm{font:500 13.5px/1.15 Mitr;color:#fff}
 .card .el{font-size:11px;color:var(--c);line-height:1}
 .card .tx{font-size:12.5px;line-height:1.25;color:#e6dcf7;flex:1;display:grid;place-items:center}
+.card .cb{position:absolute;top:-10px;right:-6px;font:600 11.5px Mitr;background:var(--c);color:#140f1c;border-radius:99px;padding:1px 8px;box-shadow:0 0 10px var(--c);animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.12)}}
 .card.on{outline:3px solid var(--gold);outline-offset:2px}
+.card.leg{border-color:#f2c14e;box-shadow:0 0 0 1px #f2c14e,0 0 16px #f2c14e66,0 6px 14px #0007;background:linear-gradient(170deg,#5a4313 0%,#1d1629 55%,#18121f)}
+.card.leg .nm{color:#ffe29a}
+.card .cnum{position:absolute;bottom:-9px;right:-6px;font:600 13px Mitr;background:var(--gold);color:#2a1d05;border-radius:99px;padding:1px 9px;box-shadow:0 2px 4px #0008}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}.tabs button{flex:none;min-height:38px;padding:4px 14px;font-size:14px;border-radius:99px}.tabs button[aria-pressed=true]{background:var(--gold);color:#2a1d05;border-color:var(--gold)}
 .card.off{filter:saturate(.35) brightness(.7)}
 .card.lift{transform:translateY(-14px) scale(1.05);box-shadow:0 14px 24px #000a,0 0 0 3px var(--gold)}
 .card.drag{transition:none;z-index:9;box-shadow:0 20px 30px #000c,0 0 0 3px var(--gold)}
@@ -58,10 +64,11 @@ input{font:inherit;font-size:16px;color:var(--ink);background:#120e1a;border:1px
 .panelbox{background:#1d1629cc;border:1px solid var(--line);border-radius:16px;padding:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .stack>*+*{margin-top:12px}
-.heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .hcard{display:flex;gap:10px;align-items:center;text-align:left;padding:8px 10px;border-radius:12px;min-height:64px}
 .hcard.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);background:#3a2d17}
 .hcard b{font:500 15px Mitr;display:block}.hcard small{font-size:12.5px;color:var(--mut);display:block;line-height:1.3}
+.hcard small em{font-style:normal;color:var(--gold)}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
 .rules div{background:#1d1629;border:1px solid var(--line);border-radius:12px;padding:12px}
 .rules b{font-family:Mitr;font-weight:500;color:var(--gold)}
@@ -79,18 +86,29 @@ input{font:inherit;font-size:16px;color:var(--ink);background:#120e1a;border:1px
 
 <style>
 .arena{display:flex;flex-direction:column;gap:10px;min-height:calc(100vh - 48px)}
+.arena.quake{animation:quake .45s}
+@keyframes quake{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,5px)}}
 .pl{position:relative;background:#1d1629;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center}
 .pl.act{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 22px #f2c14e33}
 .pl .who{font:500 17px Mitr;line-height:1.15}.pl .who small{display:block;font:400 12.5px Sarabun;color:var(--mut)}
 .hpbar{grid-column:1/-1;height:18px;border-radius:9px;background:#0e0a14;border:1px solid var(--line);overflow:hidden;position:relative}
 .hpbar i{display:block;height:100%;background:linear-gradient(90deg,#c9304a,#ff6b7d);transition:width .35s}
 .hpbar b{position:absolute;inset:0;display:grid;place-items:center;font:500 12.5px Mitr;text-shadow:0 1px 2px #000}
+.ulbar{grid-column:1/-1;display:flex;gap:3px;align-items:center;font:500 11.5px Mitr;color:var(--mut)}
+.ulbar i{flex:1;height:6px;border-radius:2px;background:#0e0a14;border:1px solid #3d3352}
+.ulbar i.f{background:var(--gold);border-color:var(--gold)}
+.ulbar.full i{animation:pulse .6s ease-in-out infinite alternate;box-shadow:0 0 6px var(--gold)}
+.ulbar span{flex:none;margin-right:4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
 .chip{font-size:13px;padding:2px 8px;border-radius:99px;background:#0e0a14;border:1px solid var(--line);white-space:nowrap}
 .chip.bl{border-color:#7cc7ff;color:#bfe3ff}.chip.po{border-color:#8be06a;color:#c9f5b5}.chip.st{border-color:#ff8a4c;color:#ffc9a8}.chip.th{border-color:#c29bff;color:#e2cfff}
 .mana{display:flex;gap:3px;align-items:center;justify-content:flex-end;flex-wrap:wrap;max-width:130px}
 .gem{width:13px;height:13px;transform:rotate(45deg);border-radius:2px;background:#2b2440;border:1px solid #4d6fb8}.gem.f{background:#4d8dff;border-color:#bcd6ff;box-shadow:0 0 6px #4d8dff}
-.stage{flex:1;min-height:270px;position:relative;border-radius:18px;border:1px solid var(--line);background:radial-gradient(60% 70% at 50% 50%,#3a2a5c 0%,#1a1324 75%);display:grid;place-items:center;overflow:hidden;padding:44px 14px 56px}
+.bub{position:absolute;right:16px;top:-16px;z-index:6;background:#fff;color:#1b1426;font:500 15px Mitr;padding:6px 14px;border-radius:16px;box-shadow:0 6px 14px #0008;animation:bub .25s ease-out;white-space:nowrap}
+.bub::after{content:"";position:absolute;left:20px;bottom:-7px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.pl.top .bub{top:auto;bottom:-20px}.pl.top .bub::after{bottom:auto;top:-7px;border-top:0;border-bottom:8px solid #fff}
+@keyframes bub{from{transform:scale(.4);opacity:0}}
+.stage{flex:1;min-height:280px;position:relative;border-radius:18px;border:1px solid var(--line);background:radial-gradient(60% 70% at 50% 50%,color-mix(in srgb,var(--evc,#3a2a5c) 40%,#2a1f44) 0%,#1a1324 75%);display:grid;place-items:center;overflow:hidden;padding:44px 14px 92px;transition:background .6s}
 .stage::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:2px dashed #f2c14e30;animation:spin 40s linear infinite}
 .stage.hot{outline:3px dashed var(--gold);outline-offset:-6px}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -99,21 +117,58 @@ input{font:inherit;font-size:16px;color:var(--ink);background:#120e1a;border:1px
 .flag{position:absolute;top:10px;left:50%;transform:translateX(-50%);font:500 14px Mitr;background:#0e0a14cc;border:1px solid var(--line);padding:4px 14px;border-radius:99px;white-space:nowrap}
 .flag.me{color:#2a1d05;background:var(--gold);border-color:var(--gold)}
 .score{position:absolute;top:10px;right:10px;font:500 13px Mitr;background:#0e0a14cc;border:1px solid var(--line);padding:3px 10px;border-radius:99px}
-.timer{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:min(220px,60%);height:6px;border-radius:3px;background:#0e0a14;overflow:hidden}
+.field{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13px;line-height:1.3;background:color-mix(in srgb,var(--evc) 14%,#120e1a);border:1px solid var(--evc);padding:6px 12px;border-radius:12px}
+.field b{font:500 14px Mitr;color:var(--evc)}.field .mut{margin-left:auto}
+.timer{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:min(220px,46%);height:6px;border-radius:3px;background:#0e0a14;overflow:hidden}
 .timer i{display:block;height:100%;background:var(--gold);transition:width .25s linear}
 .timer.low i{background:var(--red)}
 .timer-t{position:absolute;top:52px;left:50%;transform:translateX(-50%);font:500 12.5px Mitr;color:var(--mut)}
+.cpop{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:600 clamp(24px,6vw,36px) Mitr;color:var(--c);text-shadow:0 0 14px var(--c),0 3px 0 #000;pointer-events:none;white-space:nowrap;z-index:4;animation:cpop 1.2s ease-out forwards}
+@keyframes cpop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}20%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-140%) scale(1);opacity:0}}
 .loglist{position:absolute;bottom:8px;left:10px;right:10px;font-size:12.5px;color:var(--mut);text-align:center;line-height:1.35}
 .hand{display:flex;gap:10px;overflow-x:auto;padding:22px 12px 10px;scroll-snap-type:x proximity;scrollbar-width:thin}
 .hand .card{scroll-snap-align:center;cursor:grab;touch-action:pan-x}
 .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.ctl .grow{flex:1 1 160px}
+.ctl .grow{flex:1 1 140px}
 .skill{display:flex;gap:8px;align-items:center;text-align:left}
 .skill .cst{width:24px;height:24px;border-radius:50%;background:#2c5fd6;border:2px solid #9cc2ff;display:grid;place-items:center;font:600 13px Mitr;color:#fff;flex:none}
-.fl{position:absolute;right:14px;top:4px;font:600 26px Mitr;pointer-events:none;animation:up 1.1s ease-out forwards;text-shadow:0 2px 3px #000}
+.ultb{background:linear-gradient(90deg,#7a4b00,#f2c14e,#7a4b00);background-size:200% 100%;color:#1e1404;border-color:var(--gold);font-weight:600;animation:shine 1.4s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.emos{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:#1d1629;border:1px solid var(--line);border-radius:12px}
+.emos button{min-height:38px;padding:4px 12px;font-size:14px}
+.fl{position:absolute;right:14px;top:4px;font:600 26px Mitr;pointer-events:none;animation:up 1.1s ease-out forwards;text-shadow:0 2px 3px #000;z-index:5}
 @keyframes up{to{transform:translateY(-36px);opacity:0}}
 .shake{animation:shk .3s}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+
+<style>
+.vfx{position:absolute;inset:0;pointer-events:none;border-radius:14px;overflow:hidden;z-index:4}
+.vfx i{position:absolute;display:block}
+.vfx.st i{left:-10%;top:50%;width:120%;height:5px;background:linear-gradient(90deg,#0000,#fff,#cfe4ff,#0000);box-shadow:0 0 12px #fff;transform-origin:left;animation:slash .35s ease-out forwards}
+.vfx.st i:nth-child(1){transform:rotate(-14deg) scaleX(0)}.vfx.st i:nth-child(2){transform:rotate(12deg) scaleX(0);animation-delay:.09s}.vfx.st i:nth-child(3){transform:rotate(-2deg) scaleX(0);animation-delay:.18s}
+@keyframes slash{40%{opacity:1}to{transform:rotate(var(--r,0deg)) scaleX(1);opacity:0}}
+.vfx.fi{background:radial-gradient(circle at 50% 60%,#fff6 0,#ffb347aa 18%,#ff5a1f66 40%,#0000 65%);animation:boom .6s ease-out forwards}
+@keyframes boom{from{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
+.vfx.fr{box-shadow:inset 0 0 0 4px #bff0ff,inset 0 0 40px #78d6ff;background:repeating-linear-gradient(60deg,#bff0ff22 0 6px,#0000 6px 22px);animation:fade .8s ease-out forwards}
+.vfx.li{background:#fffbe0;animation:flash .5s ease-out forwards}
+.vfx.li i{left:45%;top:-10%;width:24px;height:120%;background:linear-gradient(#fff,#ffd65a);clip-path:polygon(50% 0,100% 0,60% 45%,95% 45%,10% 100%,40% 52%,5% 52%);filter:drop-shadow(0 0 8px #ffd65a)}
+@keyframes flash{0%{opacity:.85}to{opacity:0}}
+.vfx.sh{background:radial-gradient(circle,#0000 30%,#6b3cc4aa 45%,#0000 60%);animation:void .7s ease-in forwards}
+@keyframes void{from{transform:scale(1.6);opacity:0}50%{opacity:1}to{transform:scale(.3);opacity:0}}
+.vfx.na i{bottom:-20px;width:14px;height:14px;border-radius:50%;background:#8be06acc;box-shadow:0 0 8px #8be06a;animation:rise .9s ease-out forwards}
+@keyframes rise{to{transform:translateY(-90px) scale(.5);opacity:0}}
+.vfx.ar i{width:16px;height:16px;background:#ff7ac0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twk .8s ease-out forwards}
+@keyframes twk{0%{transform:scale(0) rotate(0)}50%{transform:scale(1.3) rotate(90deg)}to{transform:scale(0) rotate(180deg)}}
+.vfx.bl{box-shadow:inset 0 0 0 3px #9cd8ff,inset 0 0 30px #7cc7ff88;animation:fade .7s ease-out forwards}
+.vfx.hl{background:radial-gradient(circle,#6ee7a055,#0000 70%);animation:fade .8s ease-out forwards}
+@keyframes fade{from{opacity:1}to{opacity:0}}
+.cine{position:fixed;inset:0;z-index:25;pointer-events:none;display:grid;place-items:center;background:#000a;animation:fade 1.7s ease-in forwards;animation-delay:.2s}
+.cine .band{width:100%;padding:22px 16px;display:flex;gap:18px;align-items:center;justify-content:center;background:linear-gradient(90deg,#0000,color-mix(in srgb,var(--c) 55%,#140f1c) 20%,color-mix(in srgb,var(--c) 55%,#140f1c) 80%,#0000);animation:sweep .5s ease-out}
+.cine .hero-ic{width:96px;height:96px;box-shadow:0 0 30px var(--c)}.cine .hero-ic svg{width:58px;height:58px}
+.cine b{font:600 clamp(28px,7vw,52px) Mitr;color:#fff;text-shadow:0 0 18px var(--c),0 3px 0 #000;display:block;line-height:1.1}
+.cine small{font:500 16px Mitr;color:#fff;opacity:.85}
+@keyframes sweep{from{transform:translateX(-60%) skewX(-12deg);opacity:0}}
 .ov{position:fixed;inset:0;background:#0a0710d9;display:grid;place-items:center;z-index:20;padding:16px}
 .ov .box{background:var(--bg2);border:1px solid var(--gold);border-radius:18px;padding:22px;max-width:440px;width:100%;text-align:center;max-height:88vh;overflow:auto}
 .ov h2{font-size:40px;color:var(--gold);margin-bottom:8px}
@@ -157,59 +212,99 @@ const RAW=[
 [13,'อุกกาบาต',4,'fi','flame',{d:15,pi:1}],[14,'เพลิงคู่',3,'fi','flame',{d:7,x:2}],[15,'ลูกศรอาบพิษ',1,'na','arrow',{d:2,p:3}],
 [16,'หมอกพิษ',2,'na','skull',{p:6}],[17,'พิษทวีคูณ',2,'na','skull',{pd:1}],[18,'ยาฟื้นฟู',1,'li','potion',{h:6}],
 [19,'แสงศักดิ์สิทธิ์',3,'li','star',{h:12,cl:1}],[20,'ดูดวิญญาณ',2,'sh','moon',{d:7,ls:1}],[21,'คำรามศึก',1,'fi','fist',{s:2}],
-[22,'พลังคลั่ง',1,'sh','fist',{s:4,self:4}],[23,'สมาธิ',0,'ar','eye',{dr:2}],[24,'ผลึกมานา',0,'ar','gem',{m:2}],
+[22,'พลังคลั่ง',1,'sh','fist',{s:4,self:4}],[23,'สมาธิ',1,'ar','eye',{dr:2}],[24,'ผลึกมานา',0,'ar','gem',{m:2}],
 [25,'คัมภีร์ปราชญ์',1,'ar','book',{dr:2,m:1}],[26,'ตรึงน้ำแข็ง',2,'fr','snow',{d:5,fz:1}],[27,'หอกน้ำแข็ง',1,'fr','dagger',{d:4,b:4}],
-[28,'เกราะหนาม',2,'na','shield',{b:8,th:3}],[29,'สายฟ้าฟาด',3,'li','bolt',{d:13}],[30,'ชำระล้าง',1,'li','star',{b:5,cl:1}]
+[28,'เกราะหนาม',2,'na','shield',{b:8,th:3}],[29,'สายฟ้าฟาด',3,'li','bolt',{d:13}],[30,'ชำระล้าง',1,'li','star',{b:5,cl:1}],
+[31,'ลมหายใจนักปราชญ์',1,'ar','book',{dr:2,b:3}],[32,'จิบชาพักรบ',1,'li','potion',{dr:2,h:3}],
+[33,'ทุบโล่แตก',1,'st','hammer',{brk:1,d:3}],[34,'สูบมานา',1,'sh','gem',{md:2}],[35,'มือไว',1,'sh','dagger',{steal:1}],[36,'ปล้นเกราะ',1,'sh','shield',{sb:1,b:3}],
+[37,'ดาบสิ้นหวัง',2,'st','sword',{d:7,low:1}],[38,'ระเบิดพิษ',2,'na','skull',{pb:1}],[39,'กระแทกโล่',2,'st','shield',{bs:1}],[40,'เพลิงโหม',2,'fi','flame',{d:5,cpb:1}],
+[41,'อัญเชิญหมาป่าเงา',2,'sh','moon',{su:1}],[42,'อัญเชิญภูตไฟ',3,'fi','flame',{su:2}],[43,'อัญเชิญเต่าศิลา',2,'fr','shield',{su:3}],
+[44,'เอ็กซ์คาลิเบอร์',5,'li','sword',{d:24,pi:1}],[45,'มังกรโบราณตื่น',6,'fi','flame',{su:4}]
 ];
-const txt=e=>{const a=[];if(e.d)a.push('โจมตี '+e.d+(e.x?' ×'+e.x:'')+(e.pi?' ทะลุเกราะ':''));if(e.ls)a.push('ดูดเลือดเท่าดาเมจ');if(e.b)a.push('เกราะ '+e.b);if(e.th)a.push('สะท้อน '+e.th+' ทุกครั้งที่โดนตี');if(e.h)a.push('ฟื้น HP '+e.h);if(e.p)a.push('พิษ '+e.p);if(e.pd)a.push('พิษบนศัตรู ×2');if(e.s)a.push('พลัง +'+e.s);if(e.self)a.push('เสีย HP '+e.self);if(e.dr)a.push('จั่ว '+e.dr);if(e.m)a.push('มานา +'+e.m);if(e.fz)a.push('ศัตรูจั่วน้อยลง '+e.fz);if(e.cl)a.push('ล้างพิษตัวเอง');return a.join(' · ')};
-const CARD={};RAW.forEach(([id,n,c,el,ic,e])=>CARD[id]={id,n,c,el,ic,e,t:txt(e)});
+const SUM={1:{n:'หมาป่าเงา',a:5,b:0,t:3,el:'sh'},2:{n:'ภูตไฟ',a:7,b:0,t:3,el:'fi'},3:{n:'เต่าศิลา',a:2,b:5,t:4,el:'fr'},4:{n:'มังกรโบราณ',a:12,b:0,t:3,el:'fi'}};
+const LEG=new Set([44,45]);
+const CATS=[['all','ทั้งหมด'],['atk','โจมตี'],['def','ป้องกัน'],['heal','ฟื้นฟู'],['poi','พิษ'],['buf','เสริมพลัง'],['draw','จั่ว/มานา'],['su','อัญเชิญ'],['leg','ตำนาน']];
+const catOf=e=>e.su?'su':(e.dr>=2&&!e.d)?'draw':(e.d||e.pb||e.bs)?'atk':(e.p||e.pd)?'poi':(e.b||e.th||e.sb||e.brk)?'def':(e.h||e.cl)?'heal':e.s?'buf':'draw';
+const txt=e=>{const a=[];if(e.brk)a.push('ทำลายเกราะศัตรู');if(e.d)a.push('โจมตี '+e.d+(e.x?' ×'+e.x:'')+(e.pi?' ทะลุเกราะ':''));if(e.low)a.push('ดาเมจ ×2 ถ้า HP ต่ำกว่าครึ่ง');if(e.cpb)a.push('+3 ต่อการ์ดที่ลงก่อนหน้าในเทิร์นนี้');if(e.pb)a.push('โจมตีเท่าพิษศัตรู ×3 แล้วล้างพิษนั้น');if(e.bs)a.push('โจมตีเท่าเกราะตัวเอง +3');if(e.sb)a.push('ขโมยเกราะศัตรูทั้งหมด');if(e.steal)a.push('ขโมยการ์ดสุ่มจากมือศัตรู 1 ใบ');if(e.md)a.push('ศัตรูมานาเทิร์นหน้า -'+e.md);if(e.su){const U=SUM[e.su];a.push('อัญเชิญ'+U.n+': '+(U.a?'โจมตี '+U.a:'')+(U.a&&U.b?' + ':'')+(U.b?'เกราะ '+U.b:'')+' ทุกต้นเทิร์น '+U.t+' เทิร์น')}if(e.ls)a.push('ดูดเลือดเท่าดาเมจ');if(e.b)a.push('เกราะ '+e.b);if(e.th)a.push('สะท้อน '+e.th+' ทุกครั้งที่โดนตี');if(e.h)a.push('ฟื้น HP '+e.h);if(e.p)a.push('พิษ '+e.p);if(e.pd)a.push('พิษบนศัตรู ×2');if(e.s)a.push('พลัง +'+e.s);if(e.self)a.push('เสีย HP '+e.self);if(e.dr)a.push('จั่ว '+e.dr);if(e.m)a.push('มานา +'+e.m);if(e.fz)a.push('ศัตรูจั่วน้อยลง '+e.fz);if(e.cl)a.push('ล้างพิษตัวเอง');return a.join(' · ')};
+const CARD={};RAW.forEach(([id,n,c,el,ic,e])=>CARD[id]={id,n,c:(e.dr||0)>=2?Math.max(1,c):c,el,ic,e,t:txt(e),cat:catOf(e),leg:LEG.has(id)});
 const ALL=RAW.map(r=>r[0]);
 const HERO={
-1:{n:'นักดาบ',hp:50,ic:'sword',c:'#cfd8e8',sk:'ฟันเฉือน',c2:2,e:{d:4}},
-2:{n:'จอมเวท',hp:47,ic:'book',c:'#ff7ac0',sk:'ปัญญาเวท',c2:2,e:{dr:2}},
-3:{n:'อัศวินโล่',hp:51,ic:'shield',c:'#78d6ff',sk:'ตั้งโล่',c2:2,e:{b:6}},
-4:{n:'นักฆ่าเงา',hp:46,ic:'dagger',c:'#b996ff',sk:'มีดอาบพิษ',c2:1,e:{p:2}},
-5:{n:'นักบวช',hp:48,ic:'potion',c:'#ffd65a',sk:'พรแห่งแสง',c2:2,e:{h:4,cl:1}}
+1:{n:'นักดาบ',hp:50,ic:'sword',c:'#cfd8e8',el:'st',sk:'ฟันเฉือน',c2:2,e:{d:4},un:'พันดาบอสนี',ue:{d:4,x:4}},
+2:{n:'จอมเวท',hp:48,ic:'book',c:'#ff7ac0',el:'ar',sk:'ปัญญาเวท',c2:2,e:{dr:2},un:'ดาวตกพันดวง',ue:{d:16,pi:1,dr:2}},
+3:{n:'อัศวินโล่',hp:49,ic:'shield',c:'#78d6ff',el:'fr',sk:'ตั้งโล่',c2:2,e:{b:6},un:'ป้อมเหล็กไหล',ue:{b:20,th:4,d:6}},
+4:{n:'นักฆ่าเงา',hp:48,ic:'dagger',c:'#b996ff',el:'sh',sk:'มีดอาบพิษ',c2:1,e:{p:2},un:'ม่านพิษมรณะ',ue:{p:9,fz:1,d:6}},
+5:{n:'นักบวช',hp:48,ic:'potion',c:'#ffd65a',el:'li',sk:'พรแห่งแสง',c2:2,e:{h:4,cl:1},un:'ปาฏิหาริย์',ue:{h:15,cl:1,s:2}}
 };
-Object.values(HERO).forEach(h=>h.t=txt(h.e));
-const DECK_N=15,HAND_MAX=8,TURN_MS=60000,LOG_N=12;
+Object.values(HERO).forEach(h=>{h.t=txt(h.e);h.ut=txt(h.ue)});
+const COMBO={st:{b:3},fi:{d:3},fr:{fz:1},na:{p:2},li:{h:3},sh:{d:3,ls:1,pi:1},ar:{m:1}};
+const EVT=[
+{n:'ฝนไฟ',t:'เริ่มเทิร์นเสีย HP 2',c:'#ff8a4c'},
+{n:'น้ำพุศักดิ์สิทธิ์',t:'เริ่มเทิร์นฟื้น HP 3',c:'#ffd65a'},
+{n:'มานาทะลัก',t:'เริ่มเทิร์นมานา +1',c:'#ff7ac0'},
+{n:'ลมพิทักษ์',t:'เริ่มเทิร์นได้เกราะ 4',c:'#78d6ff'},
+{n:'พายุการ์ด',t:'เริ่มเทิร์นจั่วเพิ่ม 1',c:'#b996ff'},
+{n:'คลั่งศึก',t:'ทุกการโจมตี +2 ดาเมจ',c:'#ff5d6c'},
+{n:'หมอกมรณะ',t:'เริ่มเทิร์นติดพิษ +1',c:'#8be06a'}
+];
+const EMO=['เก่งมาก!','หุ่นๆ','ไม่นะ!','สู้ๆ','ขอบคุณ','จะเอาคืน!'];
+const DECK_N=15,HAND_MAX=8,TURN_MS=60000,LOG_N=12,UL_MAX=10,EV_EVERY=6;
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const validDeck=d=>Array.isArray(d)&&d.length===DECK_N&&new Set(d).size===DECK_N&&d.every(x=>CARD[x])?d.slice():null;
+const maxCopies=id=>CARD[id]&&CARD[id].leg?1:2;
+const countIn=(d,id)=>d.reduce((n,x)=>n+(x===id),0);
+const validDeck=d=>Array.isArray(d)&&d.length===DECK_N&&d.every(x=>CARD[x]&&countIn(d,x)<=maxCopies(x))?d.slice():null;
 const validHero=h=>HERO[h]?+h:1;
 
 function cardHTML(id,o={}){const c=CARD[id];if(!c)return'';const el=EL[c.el];
-return `<div class="card${o.big?' big':''}${o.on?' on':''}${o.off?' off':''}${o.lift?' lift':''}" style="--c:${el[1]}${o.style?';'+o.style:''}"${o.a?` data-a="${o.a}" data-v="${o.v}" role="button" tabindex="0" aria-label="${esc(c.n)} มานา ${c.c}: ${esc(c.t)}"`:''}>
-<div class="cost">${c.c}</div><div class="art"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${IC[c.ic]}</svg></div>
-<div class="nm">${esc(c.n)}</div><div class="el">${el[0]}</div><div class="tx">${esc(c.t)}</div></div>`}
+return `<div class="card${c.leg?' leg':''}${o.big?' big':''}${o.on?' on':''}${o.off?' off':''}${o.lift?' lift':''}" style="--c:${el[1]}${o.style?';'+o.style:''}"${o.a?` data-a="${o.a}" data-v="${o.v}" role="button" tabindex="0" aria-label="${esc(c.n)} มานา ${c.c}: ${esc(c.t)}${o.cb?' (คอมโบ)':''}"`:''}>
+${o.cb?`<span class="cb">คอมโบ</span>`:''}${o.n?`<span class="cnum">×${o.n}</span>`:''}<div class="cost">${c.c}</div><div class="art"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${IC[c.ic]}</svg></div>
+<div class="nm">${esc(c.n)}</div><div class="el">${el[0]} · ${c.leg?'ตำนาน':CATS.find(x=>x[0]===c.cat)[1]}</div><div class="tx">${esc(c.t)}</div></div>`}
 const heroIc=h=>{const H=HERO[validHero(h)];return `<span class="hero-ic" style="--c:${H.c}" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor">${IC[H.ic]}</svg></span>`};
 
 /* ---------- engine ---------- */
-function mkP(n,deck,h){const H=HERO[validHero(h)];return{n,h:validHero(h),hp:H.hp,mx:H.hp,bl:0,mn:0,po:0,st:0,th:0,fz:0,tn:0,us:0,hand:[],deck:shuffle(deck),disc:[]}}
+function mkP(n,deck,h){const H=HERO[validHero(h)];return{n,h:validHero(h),hp:H.hp,mx:H.hp,bl:0,mn:0,po:0,st:0,th:0,fz:0,tn:0,us:0,ul:0,dt:0,ce:'',cc:0,pc:0,md:0,su:null,hand:[],deck:shuffle(deck),disc:[]}}
 function draw(P,n){for(let k=0;k<n;k++){if(!P.deck.length){if(!P.disc.length)return;P.deck=shuffle(P.disc);P.disc=[]}const c=P.deck.pop();if(P.hand.length<HAND_MAX)P.hand.push(c);else P.disc.push(c)}}
 function newGame(names,decks,heroes,ack,sc){const first=Math.random()<.5?0:1;
-const S={v:2,turn:first,win:null,done:0,log:[],lc:0,tc:0,ack:ack||0,sc:sc||[0,0],g:Math.floor(Math.random()*1e9),p:[mkP(names[0],decks[0],heroes[0]),mkP(names[1],decks[1],heroes[1])]};
+const S={v:3,turn:first,win:null,done:0,log:[],lc:0,tc:0,ev:-1,ack:ack||0,sc:sc||[0,0],g:Math.floor(Math.random()*1e9),p:[mkP(names[0],decks[0],heroes[0]),mkP(names[1],decks[1],heroes[1])]};
 draw(S.p[first],3);draw(S.p[1-first],4);startTurn(S,first);return S}
 function checkWin(S){if(S.win!=null)return;const a=S.p[0].hp<=0,b=S.p[1].hp<=0;if(a&&b)S.win=2;else if(a)S.win=1;else if(b)S.win=0;
 if(S.win!=null&&!S.done){S.done=1;if(S.win<2)S.sc[S.win]++}}
 function logIt(S,e){S.log.push(e);S.lc++;if(S.log.length>LOG_N)S.log=S.log.slice(-LOG_N)}
-function startTurn(S,w){const P=S.p[w];P.bl=0;P.th=0;P.us=0;P.tn++;S.tc++;if(P.po>0){P.hp-=P.po;P.po--;logIt(S,[w,0]);checkWin(S)}
-P.mn=Math.min(P.tn+1,7);draw(P,Math.max(0,2-P.fz));P.fz=0}
-function hit(S,w,dmg,pi){const A=S.p[w],O=S.p[1-w];let d=Math.max(0,dmg);if(!pi){const a=Math.min(O.bl,d);O.bl-=a;d-=a}O.hp-=d;if(O.th>0&&dmg>0)A.hp-=O.th;return d}
+function hurt(P,d){if(d<=0)return;P.hp-=d;P.dt+=d;while(P.dt>=4){P.dt-=4;P.ul=Math.min(UL_MAX,P.ul+1)}}
+function startTurn(S,w){const P=S.p[w];P.bl=0;P.th=0;P.us=0;P.ce='';P.cc=0;P.pc=0;P.tn++;S.tc++;
+if((S.tc-1)%EV_EVERY===0){let n;do{n=Math.floor(Math.random()*EVT.length)}while(n===S.ev);S.ev=n;logIt(S,[w,-(20+n)])}
+if(P.po>0){hurt(P,P.po);P.po--;logIt(S,[w,0]);checkWin(S)}
+if(P.su&&SUM[P.su.k]&&S.win==null){const U=SUM[P.su.k];if(U.a)hit(S,w,U.a,0);if(U.b)P.bl+=U.b;logIt(S,[w,-(40+P.su.k)]);P.su.t--;if(P.su.t<=0)P.su=null;checkWin(S)}
+P.mn=Math.max(0,Math.min(P.tn+1,7)-(P.md||0));P.md=0;let dr=Math.max(0,2-P.fz);P.fz=0;
+switch(S.ev){case 0:hurt(P,2);checkWin(S);break;case 1:heal(P,3);break;case 2:P.mn++;break;case 3:P.bl+=4;break;case 4:dr++;break;case 6:P.po++;break}
+draw(P,dr)}
+function hit(S,w,dmg,pi){const A=S.p[w],O=S.p[1-w];let d=Math.max(0,dmg);if(!pi){const a=Math.min(O.bl,d);O.bl-=a;d-=a}hurt(O,d);if(O.th>0&&dmg>0)hurt(A,O.th);return d}
 function heal(P,n){P.hp=Math.min(P.mx,P.hp+n)}
+function baseDmg(P,O,e){if(e.pb)return O.po*3;if(e.bs)return P.bl+3;let b=e.d||0;if(e.cpb)b+=3*(P.pc||0);if(e.low&&P.hp*2<P.mx)b*=2;return b}
 function applyE(S,w,e){const P=S.p[w],O=S.p[1-w];
-if(e.m)P.mn+=e.m;
-if(e.d){let dealt=0;for(let k=0;k<(e.x||1);k++){dealt+=hit(S,w,e.d+P.st,e.pi);if(O.hp<=0||P.hp<=0)break}if(e.ls)heal(P,dealt)}
+if(e.m)P.mn+=e.m;if(e.brk)O.bl=0;if(e.sb){P.bl+=O.bl;O.bl=0}
+const base=baseDmg(P,O,e);
+if(e.d||e.pb||e.bs){let dealt=0;const bonus=P.st+(S.ev===5?2:0);if(base>0)for(let k=0;k<(e.x||1);k++){dealt+=hit(S,w,base+bonus,e.pi);if(O.hp<=0||P.hp<=0)break}if(e.ls)heal(P,dealt);if(e.pb)O.po=0}
+if(e.steal&&O.hand.length){const c=O.hand.splice(Math.floor(Math.random()*O.hand.length),1)[0];if(P.hand.length<HAND_MAX)P.hand.push(c);else P.disc.push(c)}
+if(e.md)O.md=(O.md||0)+e.md;
+if(e.su&&SUM[e.su])P.su={k:e.su,t:SUM[e.su].t};
 if(e.b)P.bl+=e.b;if(e.th)P.th+=e.th;if(e.h)heal(P,e.h);if(e.cl)P.po=0;
-if(e.p)O.po+=e.p;if(e.pd)O.po*=2;if(e.s)P.st+=e.s;if(e.self)P.hp-=e.self;
-if(e.fz)O.fz+=e.fz;if(e.dr)draw(P,e.dr)}
+if(e.p)O.po+=e.p;if(e.pd)O.po*=2;if(e.s)P.st+=e.s;if(e.self)hurt(P,e.self);
+if(e.fz)O.fz=Math.min(2,O.fz+e.fz);if(e.dr)draw(P,e.dr)}
 function play(S,w,i){const P=S.p[w],id=P.hand[i],c=CARD[id];
 if(S.win!=null||S.turn!==w||!c||P.mn<c.c)return false;
-P.mn-=c.c;P.hand.splice(i,1);P.disc.push(id);applyE(S,w,c.e);logIt(S,[w,id]);checkWin(S);return true}
+P.mn-=c.c;P.hand.splice(i,1);P.disc.push(id);applyE(S,w,c.e);
+if(P.ce===c.el)P.cc++;else{P.ce=c.el;P.cc=1}
+if(P.cc>=2&&S.p[0].hp>0&&S.p[1].hp>0)applyE(S,w,COMBO[c.el]);
+P.pc=(P.pc||0)+1;
+P.ul=Math.min(UL_MAX,P.ul+1);
+logIt(S,P.cc>=2?[w,id,P.cc]:[w,id]);checkWin(S);return true}
 function skill(S,w){const P=S.p[w],H=HERO[P.h];if(S.win!=null||S.turn!==w||P.us||P.mn<H.c2)return false;
 P.mn-=H.c2;P.us=1;applyE(S,w,H.e);logIt(S,[w,-P.h]);checkWin(S);return true}
+function ult(S,w){const P=S.p[w],H=HERO[P.h];if(S.win!=null||S.turn!==w||P.ul<UL_MAX)return false;
+P.ul=0;applyE(S,w,H.ue);logIt(S,[w,-(10+P.h)]);checkWin(S);return true}
 function endTurn(S,w){if(S.win!=null||S.turn!==w)return;S.turn=1-w;startTurn(S,S.turn)}
 
 /* ---------- sound ---------- */
@@ -221,9 +316,14 @@ const SFX={
 card:()=>{tone(520,.09,'triangle',.12,1.6)},
 skill:()=>{tone(330,.25,'sine',.13,2.4);tone(660,.2,'triangle',.06,1.5,.05)},
 hit:()=>{noise(.16,.22,.08);tone(150,.2,'square',.1,.45,.08)},
+big:()=>{noise(.4,.35,.05);tone(90,.5,'sawtooth',.14,.4,.05)},
 block:()=>{tone(260,.12,'square',.07,1.3,.04);tone(390,.1,'square',.05,1,.1)},
 heal:()=>{tone(523,.16,'sine',.11,1,.05);tone(784,.22,'sine',.09,1,.14)},
 poison:()=>{tone(220,.25,'sawtooth',.06,.6)},
+combo:()=>[660,880,1175].forEach((f,i)=>tone(f,.12,'triangle',.1,1,i*.07)),
+ult:()=>{tone(110,1,'sawtooth',.1,4);[392,523,659,784,1047].forEach((f,i)=>tone(f,.4,'triangle',.09,1,.25+i*.08));noise(.6,.25,.6)},
+event:()=>{tone(196,.5,'sine',.12,1.5);tone(294,.6,'triangle',.08,1.5,.15)},
+emo:()=>{tone(880,.07,'sine',.09,1.3)},
 turn:()=>{tone(660,.12,'triangle',.11);tone(880,.16,'triangle',.09,1,.11)},
 tick:()=>{tone(1100,.04,'square',.04)},
 win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.28,'triangle',.12,1,i*.13)),
@@ -233,8 +333,9 @@ document.addEventListener('pointerdown',au,true);
 
 /* ---------- app state ---------- */
 let view='home',myName=store.get('duel.name',''),myDeck=validDeck(store.get('duel.deck',null)),myHero=validHero(store.get('duel.hero',1)),draft=null;
-let S=null,mode=null,role=null,code='',room=null,rm=null,opp=null,sel=-1,myQ=0,pending=false,help=false,hist=false,toastT=0,oppDeck=null,oppHero=1,unsub=null;
-let turnKey='',turnAt=0,lastTick=-1,dragged=false;
+let S=null,mode=null,role=null,code='',room=null,rm=null,opp=null,sel=-1,myQ=0,pending=false,help=false,hist=false,emoOpen=false,toastT=0,oppDeck=null,oppHero=1,unsub=null;
+let turnKey='',turnAt=0,lastTick=-1,dragged=false,lastEmo=0,emoCool=0;
+const bubbles={};
 const app=document.getElementById('app');
 const me=()=>mode==='online'&&role==='g'?1:0;
 function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2600)}
@@ -244,11 +345,11 @@ room=typeof Peer!=='undefined';let peer=null,conn=null;
 /* ---------- views ---------- */
 function vHome(){const ready=!!myDeck;
 return `<section class="hero">
-<div class="stack"><h1>ศึกการ์ดดวล</h1><p class="mut" style="font-size:17px;max-width:46ch">เลือกฮีโร่ จัดเด็ค 15 ใบจากการ์ด 30 ใบ แล้วดวลกับเพื่อนแบบออนไลน์ ผลัดกันลงการ์ดจนอีกฝ่าย HP หมด</p>
+<div class="stack"><h1>ศึกการ์ดดวล</h1><p class="mut" style="font-size:17px;max-width:46ch">เลือกฮีโร่ จัดเด็ค 15 ใบจากการ์ด 45 ใบ แล้วดวลกับเพื่อนแบบออนไลน์ ต่อคอมโบธาตุ ชาร์จท่าไม้ตาย และเอาตัวรอดจากสนามที่เปลี่ยนทุก 3 รอบ</p>
 <div class="panelbox stack">
 <label class="sm mut" for="nm">ชื่อของคุณ</label><input id="nm" maxlength="12" placeholder="ไลรา" value="${esc(myName)}">
 <div class="sm mut">เลือกฮีโร่</div>
-<div class="heroes" role="radiogroup" aria-label="เลือกฮีโร่">${Object.entries(HERO).map(([id,H])=>`<button class="hcard${+id===myHero?' on':''}" data-a="hero" data-v="${id}" role="radio" aria-checked="${+id===myHero}">${heroIc(id)}<span><b>${H.n} · HP ${H.hp}</b><small>${H.sk} (${H.c2} มานา): ${H.t}</small></span></button>`).join('')}</div>
+<div class="heroes" role="radiogroup" aria-label="เลือกฮีโร่">${Object.entries(HERO).map(([id,H])=>`<button class="hcard${+id===myHero?' on':''}" data-a="hero" data-v="${id}" role="radio" aria-checked="${+id===myHero}">${heroIc(id)}<span><b>${H.n} · HP ${H.hp}</b><small>สกิล ${H.sk} (${H.c2} มานา): ${H.t}</small><small><em>ไม้ตาย ${H.un}:</em> ${H.ut}</small></span></button>`).join('')}</div>
 <div class="row"><button data-a="deck">${ready?'แก้เด็ค (พร้อมแล้ว 15/15)':'จัดเด็คก่อนเริ่ม'}</button>${ready?'':'<span class="sm mut">ต้องจัดเด็คให้ครบก่อนเล่น</span>'}</div>
 <div class="row"><button class="pri" data-a="host">สร้างห้อง</button><button data-a="bot">ฝึกกับบอท</button><button data-a="mute" aria-label="เปิดปิดเสียง">${muted?'เสียง: ปิด':'เสียง: เปิด'}</button></div>
 <div class="row"><input id="jc" maxlength="4" placeholder="รหัสห้อง เช่น K7QF" style="flex:1;min-width:150px;text-transform:uppercase"><button data-a="join">เข้าห้อง</button></div>
@@ -257,18 +358,22 @@ return `<section class="hero">
 <div class="fan" aria-hidden="true">${[12,7,9].map((id,k)=>cardHTML(id,{big:1,style:`transform:translateX(-50%) rotate(${(k-1)*14}deg) translateX(${(k-1)*20}px)`})).join('')}</div>
 </section>
 <div class="rules">
-<div><b>มานา</b><br>เทิร์นแรกได้ 2 เพิ่มทีละ 1 สูงสุด 7 ใช้ลงการ์ดและสกิลฮีโร่</div>
-<div><b>สกิลฮีโร่</b><br>ใช้ได้เทิร์นละครั้ง กดปุ่มสกิลข้างปุ่มจบเทิร์น</div>
-<div><b>เวลา</b><br>เทิร์นละ 60 วินาที หมดเวลาจะจบเทิร์นให้อัตโนมัติ</div>
-<div><b>เกราะ · พิษ · พลัง</b><br>เกราะหายตอนเริ่มเทิร์นคุณ พิษกัด HP แล้วลดทีละ 1 พลังบวกดาเมจทุกครั้ง</div>
+<div><b>คอมโบธาตุ</b><br>ลงการ์ดธาตุเดียวกันต่อกันในเทิร์นเดียว ใบที่ 2 ขึ้นไปได้โบนัส: ${Object.entries(COMBO).map(([k,e])=>EL[k][0]+' '+txt(e)).join(', ')}</div>
+<div><b>ท่าไม้ตาย</b><br>เกจเพิ่ม 1 ทุกครั้งที่ลงการ์ด และทุก 4 ดาเมจที่โดน เต็ม 10 แล้วกดใช้ได้ฟรี</div>
+<div><b>อีเวนต์สนาม</b><br>ทุก 3 รอบสนามจะสุ่มเปลี่ยน เช่น ฝนไฟ น้ำพุศักดิ์สิทธิ์ คลั่งศึก มีผลกับทั้งสองฝ่าย</div>
+<div><b>การ์ดใหม่</b><br>45 ใบ 7 หมวด มีสัตว์อัญเชิญ การ์ดขโมย การ์ดตามเงื่อนไข และการ์ดตำนานกรอบทอง ใส่ซ้ำได้ใบละ 2</div>
+<div><b>พื้นฐาน</b><br>มานาเทิร์นแรก 2 เพิ่มทีละ 1 สูงสุด 7 · สกิลเทิร์นละครั้ง · เทิร์นละ 60 วินาที</div>
 </div>`}
 
+let dkCat='all';
 function vDeck(){const n=draft.length,cv=[0,0,0,0,0];draft.forEach(id=>cv[Math.min(CARD[id].c,4)]++);const mx=Math.max(1,...cv);
-return `<div class="dk-head"><div><h2>จัดเด็ค</h2><span class="sm mut">แตะการ์ดเพื่อเลือก/เอาออก</span></div>
+const els={};draft.forEach(id=>{const e=CARD[id].el;els[e]=(els[e]||0)+1});
+return `<div class="dk-head"><div><h2>จัดเด็ค</h2><span class="sm mut">แตะเพื่อเพิ่ม (ใบละไม่เกิน 2 ใบ, ตำนาน 1 ใบ) แตะอีกครั้งตอนครบเพื่อเอาออก · ธาตุ: ${Object.entries(els).map(([k,v])=>`<span style="color:${EL[k][1]}">${EL[k][0]} ${v}</span>`).join(' ')||'-'}</span></div>
 <div class="cnt" aria-label="เลือกแล้ว">${n}/${DECK_N}</div>
 <div class="curve" aria-label="จำนวนการ์ดตามค่ามานา">${cv.map((v,k)=>`<span><i style="height:${v/mx*28}px"></i>${k===4?'4+':k}</span>`).join('')}</div>
 <div class="row"><button data-a="rnd">สุ่ม</button><button data-a="clr">ล้าง</button><button data-a="cancel">ยกเลิก</button><button class="pri" data-a="save"${n===DECK_N?'':' disabled'}>บันทึกเด็ค</button></div></div>
-<div class="grid">${ALL.slice().sort((a,b)=>CARD[a].c-CARD[b].c||a-b).map(id=>{const on=draft.includes(id);return cardHTML(id,{on,off:!on&&n>=DECK_N,a:'pick',v:id})}).join('')}</div>`}
+<div class="tabs" role="toolbar" aria-label="หมวดหมู่การ์ด">${CATS.map(([k,l])=>{const cnt=k==='all'?ALL.length:ALL.filter(id=>k==='leg'?CARD[id].leg:CARD[id].cat===k&&!CARD[id].leg).length;return `<button data-a="cat" data-v="${k}" aria-pressed="${dkCat===k}">${l} ${cnt}</button>`}).join('')}</div>
+<div class="grid">${ALL.filter(id=>dkCat==='all'||(dkCat==='leg'?CARD[id].leg:CARD[id].cat===dkCat&&!CARD[id].leg)).sort((a,b)=>CARD[a].c-CARD[b].c||a-b).map(id=>{const k=countIn(draft,id);return cardHTML(id,{on:k>0,n:k,off:!k&&n>=DECK_N,a:'pick',v:id})}).join('')}</div>`}
 
 function vWait(){const o=opp&&opp.presence;
 return `<div class="stack" style="max-width:520px;margin:30px auto;text-align:center">
@@ -278,64 +383,112 @@ ${role==='h'?`<p class="mut">ส่งรหัสนี้ให้เพื่
 <p>${o?`พบ <b>${esc(o.n||'เพื่อน')}</b> ${role==='g'?'กำลังรอเจ้าของห้องเริ่ม…':'กำลังเริ่มเกม…'}`:(role==='h'?'กำลังรอเพื่อนเข้าห้อง…':'กำลังค้นหาเจ้าของห้อง…')}</p>
 <button data-a="leave">ออก</button></div>`}
 
-function chips(P){const a=[];if(P.bl)a.push(`<span class="chip bl">เกราะ ${P.bl}</span>`);if(P.po)a.push(`<span class="chip po">พิษ ${P.po}</span>`);if(P.st)a.push(`<span class="chip st">พลัง +${P.st}</span>`);if(P.th)a.push(`<span class="chip th">สะท้อน ${P.th}</span>`);if(P.fz)a.push(`<span class="chip bl">ถูกตรึง -${P.fz} จั่ว</span>`);return a.join('')}
-function panel(P,k,top){const act=S.turn===k&&S.win==null,H=HERO[P.h]||HERO[1];
-return `<div class="pl${act?' act':''}" id="pp${k}">
-${heroIc(P.h)}<div class="who">${esc(P.n||'ผู้เล่น')}${top?'':' <span class="sm mut">(คุณ)</span>'}<small>${H.n}${top?` · สกิล ${H.sk}: ${H.t}${P.us?' (ใช้แล้ว)':''}`:''}</small></div>
+function chips(P){const a=[];if(P.bl)a.push(`<span class="chip bl">เกราะ ${P.bl}</span>`);if(P.po)a.push(`<span class="chip po">พิษ ${P.po}</span>`);if(P.st)a.push(`<span class="chip st">พลัง +${P.st}</span>`);if(P.th)a.push(`<span class="chip th">สะท้อน ${P.th}</span>`);if(P.fz)a.push(`<span class="chip bl">ถูกตรึง -${P.fz} จั่ว</span>`);if(P.su&&SUM[P.su.k]){const U=SUM[P.su.k];a.push(`<span class="chip" style="border-color:${EL[U.el][1]};color:${EL[U.el][1]}">${U.n}${U.a?' โจมตี '+U.a:''}${U.b?' เกราะ '+U.b:''} · อีก ${P.su.t} เทิร์น</span>`)}if(P.md)a.push(`<span class="chip" style="border-color:#ff7ac0;color:#ffb3d9">มานาเทิร์นหน้า -${P.md}</span>`);if(P.cc>=1&&P.ce&&EL[P.ce])a.push(`<span class="chip" style="border-color:${EL[P.ce][1]};color:${EL[P.ce][1]}">สาย${EL[P.ce][0]} ×${P.cc}</span>`);return a.join('')}
+function panel(P,k,top){const act=S.turn===k&&S.win==null,H=HERO[P.h]||HERO[1],b=bubbles[k],ul=P.ul||0;
+return `<div class="pl${act?' act':''}${top?' top':''}" id="pp${k}">
+${heroIc(P.h)}<div class="who">${esc(P.n||'ผู้เล่น')}${top||P.n==='คุณ'?'':' <span class="sm mut">(คุณ)</span>'}<small>${H.n}${top?` · สกิล ${H.sk}${P.us?' (ใช้แล้ว)':''} · ไม้ตาย ${H.un}`:''}</small></div>
 <div class="mana" aria-label="มานา ${P.mn}">${Array.from({length:Math.max(7,P.mn)},(_,i)=>`<span class="gem${i<P.mn?' f':''}"></span>`).join('')}</div>
 <div class="hpbar"><i style="width:${Math.max(0,P.hp)/P.mx*100}%"></i><b>HP ${Math.max(0,P.hp)} / ${P.mx}</b></div>
+<div class="ulbar${ul>=UL_MAX?' full':''}" aria-label="เกจไม้ตาย ${ul}/${UL_MAX}"><span>ไม้ตาย ${ul}/${UL_MAX}</span>${Array.from({length:UL_MAX},(_,i)=>`<i class="${i<ul?'f':''}"></i>`).join('')}</div>
 <div class="chips">${chips(P)}<span class="chip">กอง ${P.deck.length} · ทิ้ง ${P.disc.length}</span>${top?`<span class="chip">ในมือ ${P.hand.length}</span>`:''}</div>
+${b&&b.until>Date.now()?`<div class="bub">${esc(b.t)}</div>`:''}
 </div>`}
-function logLine(l){const who=esc(S.p[l[0]].n);if(l[1]>0)return `${who} ใช้ ${esc(CARD[l[1]].n)}`;if(l[1]<0)return `${who} ใช้สกิล ${esc((HERO[-l[1]]||HERO[1]).sk)}`;return `${who} โดนพิษ`}
+function logLine(l){const who=esc(S.p[l[0]].n),v=l[1];
+if(v>0)return `${who} ใช้ ${esc(CARD[v].n)}${l[2]?` <b style="color:${EL[CARD[v].el][1]}">คอมโบ×${l[2]}</b>`:''}`;
+if(v<=-40){const U=SUM[-v-40]||SUM[1];return `${esc(U.n)} ของ ${who} ${U.a?'โจมตี':'ปกป้อง'}`}
+if(v<=-20)return `สนามเปลี่ยน: <b style="color:${(EVT[-v-20]||EVT[0]).c}">${esc((EVT[-v-20]||EVT[0]).n)}</b>`;
+if(v<=-11)return `${who} ปล่อยไม้ตาย <b style="color:var(--gold)">${esc((HERO[-v-10]||HERO[1]).un)}</b>`;
+if(v<0)return `${who} ใช้สกิล ${esc((HERO[-v]||HERO[1]).sk)}`;return `${who} โดนพิษ`}
 
 function vBattle(){const m=me(),P=S.p[m],O=S.p[1-m],my=S.turn===m&&S.win==null,H=HERO[P.h]||HERO[1];
 const last=[...S.log].reverse().find(l=>l[1]>0);
 const oppGone=mode==='online'&&!opp;
-const canSk=my&&!pending&&!P.us&&P.mn>=H.c2;
-return `<section class="arena">
+const canSk=my&&!pending&&!P.us&&P.mn>=H.c2,canUl=my&&!pending&&(P.ul||0)>=UL_MAX;
+const E=EVT[S.ev],left=E?EV_EVERY-((S.tc-1)%EV_EVERY):0;
+return `<section class="arena" id="arena">
 ${oppGone?'<div class="warn">เพื่อนหลุดจากห้อง รอสักครู่ให้กลับมา…</div>':''}
 ${panel(O,1-m,true)}
-<div class="stage" id="stage"><div class="flag${my?' me':''}">${S.win!=null?'จบเกม':my?(pending?'กำลังส่ง…':'เทิร์นของคุณ'):'เทิร์นของ '+esc(O.n)}</div>
+${E?`<div class="field" style="--evc:${E.c}"><b>สนาม: ${E.n}</b><span>${E.t}</span><span class="mut">เปลี่ยนในอีก ${left} เทิร์น</span></div>`:''}
+<div class="stage" id="stage"${E?` style="--evc:${E.c}"`:''}><div class="flag${my?' me':''}">${S.win!=null?'จบเกม':my?(pending?'กำลังส่ง…':'เทิร์นของคุณ'):'เทิร์นของ '+esc(O.n)}</div>
 <div class="score" aria-label="สกอร์">คุณ ${S.sc[m]} – ${S.sc[1-m]}</div>
 ${S.win==null?'<div class="timer" id="tm"><i></i></div><div class="timer-t" id="tmt"></div>':''}
 ${last?cardHTML(last[1],{big:1,a:'hist',v:0}):'<p class="mut">ยังไม่มีใครลงการ์ด<br><span class="sm">ลากการ์ดขึ้นมาตรงนี้ หรือแตะสองครั้งเพื่อใช้</span></p>'}
 <div class="loglist">${S.log.slice(-3).map(logLine).join('<br>')}${S.log.length?'<br><button data-a="hist" style="min-height:32px;padding:2px 10px;font-size:12.5px;margin-top:4px">ดูประวัติทั้งหมด</button>':''}</div></div>
 ${panel(P,m,false)}
-<div class="hand" aria-label="การ์ดในมือ">${P.hand.map((id,i)=>cardHTML(id,{a:'card',v:i,lift:i===sel,off:!my||pending||P.mn<CARD[id].c})).join('')||'<p class="mut">ไม่มีการ์ดในมือ</p>'}</div>
-<div class="ctl"><button class="skill" data-a="skill"${canSk?'':' disabled'} title="${esc(H.t)}"><span class="cst">${H.c2}</span><span>${H.sk}${P.us?' (ใช้แล้ว)':''}<br><span class="sm mut">${esc(H.t)}</span></span></button>
+<div class="hand" aria-label="การ์ดในมือ">${P.hand.map((id,i)=>cardHTML(id,{a:'card',v:i,lift:i===sel,off:!my||pending||P.mn<CARD[id].c,cb:my&&P.cc>=1&&CARD[id].el===P.ce})).join('')||'<p class="mut">ไม่มีการ์ดในมือ</p>'}</div>
+${emoOpen?`<div class="emos" aria-label="อีโมต">${EMO.map((t,i)=>`<button data-a="emo" data-v="${i}">${t}</button>`).join('')}</div>`:''}
+<div class="ctl">${canUl?`<button class="ultb" data-a="ult">ไม้ตาย: ${H.un}</button>`:''}<button class="skill" data-a="skill"${canSk?'':' disabled'} title="${esc(H.t)}"><span class="cst">${H.c2}</span><span>${H.sk}${P.us?' (ใช้แล้ว)':''}<br><span class="sm mut">${esc(H.t)}</span></span></button>
 <span class="sm mut grow">${my?(sel>=0?'แตะการ์ดที่ยกขึ้นอีกครั้ง หรือลากขึ้นเพื่อใช้':'แตะหรือลากการ์ดขึ้นเพื่อใช้'):'รออีกฝ่าย…'}</span>
-<button data-a="mute" aria-label="เปิดปิดเสียง">${muted?'เสียง ✕':'เสียง'}</button><button data-a="help">กติกา</button><button data-a="quit">ออก</button><button class="pri" data-a="end"${my&&!pending?'':' disabled'}>จบเทิร์น</button></div>
+<button data-a="emopen" aria-expanded="${emoOpen}">อีโมต</button><button data-a="mute" aria-label="เปิดปิดเสียง">${muted?'เสียง ✕':'เสียง'}</button><button data-a="help">กติกา</button><button data-a="quit">ออก</button><button class="pri" data-a="end"${my&&!pending?'':' disabled'}>จบเทิร์น</button></div>
 </section>
 ${S.win!=null?vEnd(m):''}${hist?vHist():''}${help?vHelp():''}`}
 function vEnd(m){const t=S.win===2?'เสมอ':S.win===m?'ชนะ!':'แพ้…';
 return `<div class="ov"><div class="box"><h2>${t}</h2><p class="mut">${S.win===2?'ล้มลงพร้อมกันทั้งคู่':S.win===m?'คุณล้ม '+esc(S.p[1-m].n)+' ได้':esc(S.p[1-m].n)+' ชนะรอบนี้'}</p>
 <p style="font:500 22px Mitr">สกอร์ ${esc(S.p[m].n)} ${S.sc[m]} – ${S.sc[1-m]} ${esc(S.p[1-m].n)}</p>
-<div class="row" style="justify-content:center;margin-top:14px"><button class="pri" data-a="again"${pending?' disabled':''}>เล่นอีกตา</button><button data-a="hist">ดูประวัติ</button><button data-a="quit">กลับหน้าแรก</button></div></div></div>`}
-function vHist(){const m=me();return `<div class="ov hist-ov"><div class="box"><div class="row" style="justify-content:space-between"><h3 style="color:var(--gold)">ประวัติการลงการ์ด (ล่าสุดก่อน)</h3><button data-a="hist">ปิด</button></div>
-<div class="hist">${[...S.log].reverse().map(l=>{const who=l[0]===m?'คุณ':esc(S.p[l[0]].n);
-if(l[1]>0)return `<figure>${cardHTML(l[1])}<figcaption>${who}</figcaption></figure>`;
-if(l[1]<0){const H=HERO[-l[1]]||HERO[1];return `<figure><div class="sk">${heroIc(-l[1])}<b>${esc(H.sk)}</b><span class="mut">${esc(H.t)}</span></div><figcaption>${who} · สกิล</figcaption></figure>`}
+<div class="row" style="justify-content:center;margin:10px 0">${EMO.slice(0,4).map((t,i)=>`<button data-a="emo" data-v="${i}" style="min-height:36px;padding:4px 10px;font-size:14px">${t}</button>`).join('')}</div>
+<div class="row" style="justify-content:center;margin-top:8px"><button class="pri" data-a="again"${pending?' disabled':''}>เล่นอีกตา</button><button data-a="hist">ดูประวัติ</button><button data-a="quit">กลับหน้าแรก</button></div></div></div>`}
+function vHist(){const m=me();return `<div class="ov hist-ov"><div class="box"><div class="row" style="justify-content:space-between"><h3 style="color:var(--gold)">ประวัติ (ล่าสุดก่อน)</h3><button data-a="hist">ปิด</button></div>
+<div class="hist">${[...S.log].reverse().map(l=>{const who=l[0]===m?'คุณ':esc(S.p[l[0]].n),v=l[1];
+if(v>0)return `<figure>${cardHTML(v)}<figcaption>${who}${l[2]?' · คอมโบ×'+l[2]:''}</figcaption></figure>`;
+if(v<=-40){const U=SUM[-v-40]||SUM[1];return `<figure><div class="sk" style="border-color:${EL[U.el][1]}"><b style="color:${EL[U.el][1]}">${esc(U.n)}</b><span class="mut">${U.a?'โจมตี '+U.a:''}${U.b?' เกราะ '+U.b:''}</span></div><figcaption>${who} · สัตว์อัญเชิญ</figcaption></figure>`}
+if(v<=-20){const E=EVT[-v-20]||EVT[0];return `<figure><div class="sk" style="border-color:${E.c}"><b style="color:${E.c}">${E.n}</b><span class="mut">${E.t}</span></div><figcaption>อีเวนต์สนาม</figcaption></figure>`}
+if(v<=-11){const H=HERO[-v-10]||HERO[1];return `<figure><div class="sk" style="border-color:var(--gold)">${heroIc(-v-10)}<b style="color:var(--gold)">${esc(H.un)}</b><span class="mut">${esc(H.ut)}</span></div><figcaption>${who} · ไม้ตาย</figcaption></figure>`}
+if(v<0){const H=HERO[-v]||HERO[1];return `<figure><div class="sk">${heroIc(-v)}<b>${esc(H.sk)}</b><span class="mut">${esc(H.t)}</span></div><figcaption>${who} · สกิล</figcaption></figure>`}
 return `<figure><div class="sk"><b style="color:#8be06a">พิษกัด</b></div><figcaption>${who}</figcaption></figure>`}).join('')||'<p class="mut">ยังไม่มีการลงการ์ด</p>'}</div></div></div>`}
 function vHelp(){return `<div class="ov help-ov"><div class="box stack"><h3 style="color:var(--gold)">กติกา</h3>
-<p>ทำให้ HP ฝั่งตรงข้ามเหลือ 0 ก่อนเพื่อชนะ ฮีโร่แต่ละตัวมี HP และสกิลต่างกัน สกิลใช้ได้เทิร์นละครั้ง</p>
-<p>เริ่มเทิร์น: เกราะและสะท้อนของคุณหาย, โดนพิษ, ได้มานาเต็ม (เทิร์นแรก 2 เพิ่มทีละ 1 สูงสุด 7), จั่ว 2 ใบ</p>
-<p>ลงการ์ดได้กี่ใบก็ได้ตามมานา: แตะการ์ดสองครั้ง หรือลากการ์ดขึ้นไปที่สนาม แล้วกด "จบเทิร์น" มีเวลาเทิร์นละ 60 วินาที</p>
-<p>มือถือได้สูงสุด ${HAND_MAX} ใบ กองจั่วหมดจะสับกองทิ้งกลับมา</p>
-<p>ทะลุเกราะ = ไม่สนเกราะ · สะท้อน = คนตีโดนดาเมจกลับทุกครั้ง · ตรึง = เทิร์นหน้าศัตรูจั่วน้อยลง</p>
+<p>ทำให้ HP ฝั่งตรงข้ามเหลือ 0 ก่อนเพื่อชนะ ฮีโร่แต่ละตัวมี HP สกิล (เทิร์นละครั้ง) และท่าไม้ตายต่างกัน</p>
+<p>เริ่มเทิร์น: เกราะและสะท้อนของคุณหาย, โดนพิษ, ได้มานาเต็ม (เทิร์นแรก 2 เพิ่มทีละ 1 สูงสุด 7), จั่ว 2 ใบ, แล้วโดนผลของสนาม</p>
+<p><b>คอมโบ:</b> ลงการ์ดธาตุเดียวกันต่อกันในเทิร์นเดียว ใบที่ 2 เป็นต้นไปได้โบนัสตามธาตุ การ์ดในมือที่ต่อคอมโบได้จะมีป้าย "คอมโบ"</p>
+<p><b>ไม้ตาย:</b> เกจเพิ่ม 1 ทุกครั้งที่ลงการ์ด และทุก 4 ดาเมจที่โดน เต็ม 10 ใช้ได้ฟรีโดยไม่เสียมานา</p>
+<p><b>อีเวนต์สนาม:</b> สุ่มใหม่ทุก 3 รอบ มีผลกับทั้งสองฝ่าย</p>
+<p><b>สัตว์อัญเชิญ:</b> อยู่บนสนามหลายเทิร์น ทำงานเองทุกต้นเทิร์นของเจ้าของ มีได้ทีละตัว อัญเชิญใหม่จะแทนตัวเดิม</p>
+<p><b>เด็ค:</b> 15 ใบ ใส่การ์ดซ้ำได้ใบละ 2 ใบ การ์ดตำนาน (กรอบทอง) ใส่ได้ใบเดียว</p>
+<p>ลงการ์ด: แตะสองครั้ง หรือลากการ์ดขึ้นไปที่สนาม มีเวลาเทิร์นละ 60 วินาที มือถือได้สูงสุด ${HAND_MAX} ใบ</p>
+<p>ทะลุเกราะ = ไม่สนเกราะ · สะท้อน = คนตีโดนดาเมจกลับทุกครั้ง · ตรึง = เทิร์นหน้าศัตรูจั่วน้อยลง (สูงสุด 2)</p>
 <button data-a="help">ปิด</button></div></div>`}
 
 function render(){if(view==='home')app.innerHTML=vHome();else if(view==='deck')app.innerHTML=vDeck();else if(view==='wait')app.innerHTML=vWait();else if(view==='battle'&&S){app.innerHTML=vBattle();syncTurn();tickTimer()}}
 
-/* ---------- effects: floats + sound from state diff ---------- */
-const snap=()=>S?{g:S.g,hp:S.p.map(p=>p.hp),bl:S.p.map(p=>p.bl),turn:S.turn,win:S.win,lc:S.lc,last:S.log[S.log.length-1]}:null;
-function fx(old){if(!old||!S||old.g!==S.g)return;const m=me();
-if(S.lc>old.lc){const l=S.log[S.log.length-1];if(l&&l[1]>0)SFX.card();else if(l&&l[1]<0)SFX.skill();else SFX.poison()}
-let hurt=0,healed=0,blk=0;
-S.p.forEach((p,k)=>{const d=p.hp-old.hp[k];if(p.bl>old.bl[k])blk=1;if(!d)return;if(d<0)hurt=1;else healed=1;const el=document.getElementById('pp'+k);if(!el)return;
-const f=document.createElement('div');f.className='fl';f.style.color=d<0?'var(--red)':'var(--grn)';f.textContent=(d>0?'+':'')+d;el.appendChild(f);if(d<0){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}setTimeout(()=>f.remove(),1200)});
-if(hurt)SFX.hit();if(healed)SFX.heal();if(blk)SFX.block();
-if(old.win==null&&S.win!=null){setTimeout(S.win===m?SFX.win:SFX.lose,250)}
-else if(old.turn!==S.turn&&S.turn===m&&S.win==null)setTimeout(SFX.turn,200)}
+/* ---------- effects ---------- */
+const snap=()=>S?{g:S.g,hp:S.p.map(p=>p.hp),bl:S.p.map(p=>p.bl),turn:S.turn,win:S.win,lc:S.lc}:null;
+function vfx(k,kind){const el=document.getElementById('pp'+k);if(!el)return;const d=document.createElement('div');d.className='vfx '+kind;
+let inner='';if(kind==='st')inner='<i style="--r:-14deg"></i><i style="--r:12deg"></i><i style="--r:-2deg"></i>';
+else if(kind==='li')inner='<i></i>';
+else if(kind==='na')inner=[12,30,48,66,84].map((x,i)=>`<i style="left:${x}%;animation-delay:${i*.08}s"></i>`).join('');
+else if(kind==='ar')inner=[[15,30],[40,60],[65,25],[85,55],[50,40]].map(([x,y],i)=>`<i style="left:${x}%;top:${y}%;animation-delay:${i*.07}s"></i>`).join('');
+d.innerHTML=inner;el.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function cine(h){const H=HERO[h]||HERO[1],d=document.createElement('div');d.className='cine';d.style.setProperty('--c',H.c);
+d.innerHTML=`<div class="band">${heroIc(h)}<div><b>${esc(H.un)}</b><small>${esc(H.n)} · ${esc(H.ut)}</small></div></div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}
+function eventBanner(n){const E=EVT[n];if(!E)return;const d=document.createElement('div');d.className='cine';d.style.setProperty('--c',E.c);
+d.innerHTML=`<div class="band"><div style="text-align:center"><small>สนามเปลี่ยน!</small><b>${esc(E.n)}</b><small>${esc(E.t)}</small></div></div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}
+function pop(text,color){const st=document.getElementById('stage');if(!st)return;const d=document.createElement('div');d.className='cpop';d.style.setProperty('--c',color);d.textContent=text;st.appendChild(d);setTimeout(()=>d.remove(),1300)}
+function fx(old){if(!S)return;if(!old||old.g!==S.g){if(S.ev>=0&&S.win==null)setTimeout(()=>{eventBanner(S.ev);SFX.event()},300);return}const m=me();
+const nNew=Math.min(S.lc-old.lc,S.log.length,4),news=nNew>0?S.log.slice(-nNew):[];
+let delay=0;
+news.forEach(l=>{const v=l[1],w=l[0];
+ if(v>0){const c=CARD[v],e=c.e;SFX.card();
+  if(e.d||e.p||e.fz||e.pd||e.pb||e.bs||e.brk||e.steal||e.md||e.sb)vfx(1-w,c.el);if(e.su)pop('อัญเชิญ '+SUM[e.su].n+'!',EL[c.el][1]);if(c.leg)SFX.ult();else if(e.b||e.th)vfx(w,'bl');else if(e.h)vfx(w,'hl');else vfx(w,c.el);
+  if(l[2]){pop(`คอมโบ ${EL[c.el][0]} ×${l[2]}!`,EL[c.el][1]);SFX.combo()}}
+ else if(v<=-40){const U=SUM[-v-40]||SUM[1];SFX.skill();if(U.a)vfx(1-w,U.el);if(U.b)vfx(w,'bl');pop(U.n+'!',EL[U.el][1])}
+ else if(v<=-20){delay=1;setTimeout(()=>{eventBanner(-v-20);SFX.event()},100)}
+ else if(v<=-11){const h=-v-10,H=HERO[h]||HERO[1];cine(h);SFX.ult();setTimeout(()=>{if(H.ue.d||H.ue.p)vfx(1-w,H.el);else vfx(w,'hl')},500)}
+ else if(v<0){SFX.skill();const H=HERO[-v]||HERO[1];if(H.e.d||H.e.p)vfx(1-w,H.el);else if(H.e.b)vfx(w,'bl');else vfx(w,'hl')}
+ else{SFX.poison();vfx(w,'na')}});
+let hurt=0,healed=0,blk=0,bigHit=0;
+S.p.forEach((p,k)=>{const d=p.hp-old.hp[k];if(p.bl>old.bl[k])blk=1;if(!d)return;if(d<0){hurt=1;if(d<=-12)bigHit=1}else healed=1;const el=document.getElementById('pp'+k);if(!el)return;
+const f=document.createElement('div');f.className='fl';f.style.color=d<0?'var(--red)':'var(--grn)';f.textContent=(d>0?'+':'')+d;if(d<=-12)f.style.fontSize='38px';el.appendChild(f);if(d<0){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}setTimeout(()=>f.remove(),1200)});
+if(bigHit){SFX.big();const a=document.getElementById('arena');if(a){a.classList.remove('quake');void a.offsetWidth;a.classList.add('quake')}}else if(hurt)SFX.hit();
+if(healed)SFX.heal();if(blk)SFX.block();
+if(old.win==null&&S.win!=null){setTimeout(S.win===m?SFX.win:SFX.lose,300)}
+else if(old.turn!==S.turn&&S.turn===m&&S.win==null)setTimeout(SFX.turn,delay?900:200)}
+
+/* ---------- emotes ---------- */
+function showEmo(k,i){if(!EMO[i])return;bubbles[k]={t:EMO[i],until:Date.now()+2600};SFX.emo();if(S&&S.win!=null)toast((k===me()?'คุณ':S.p[k].n)+': '+EMO[i]);
+const el=document.getElementById('pp'+k);if(el){const old=el.querySelector('.bub');if(old)old.remove();const b=document.createElement('div');b.className='bub';b.textContent=EMO[i];el.appendChild(b);setTimeout(()=>{if(b.isConnected)b.remove()},2600)}}
+function sendEmo(i){if(Date.now()<emoCool){toast('รออีกนิดก่อนส่งอีโมตใหม่');return}emoCool=Date.now()+1500;emoOpen=false;
+showEmo(me(),i);if(mode==='online')send({emo:{q:Date.now(),e:i}});
+if(mode==='bot'&&Math.random()<.5)setTimeout(()=>showEmo(1,[4,3,1,5,0,3][i]||3),900)}
+function checkEmo(){const e=opp&&opp.presence&&opp.presence.emo;if(e&&typeof e.q==='number'&&e.q>lastEmo){const fresh=lastEmo>0||Date.now()-e.q<5000;lastEmo=e.q;if(fresh&&S)showEmo(1-me(),(e.e|0)%EMO.length)}}
 
 /* ---------- turn timer ---------- */
 function syncTurn(){if(!S)return;const k=S.g+':'+S.tc;if(k!==turnKey){turnKey=k;turnAt=Date.now();lastTick=-1}}
@@ -353,29 +506,33 @@ setInterval(tickTimer,250);
 function act(t,i){if(!S)return;const m=me();
 if(mode==='online'&&role==='g'){if(pending)return;myQ=Math.max(Date.now(),myQ+1);pending=true;if(!send({act:{q:myQ,t,i:i==null?-1:i}})){pending=false;toast('ส่งไม่สำเร็จ ยังไม่ได้เชื่อมต่อ')}render();return}
 const old=snap();doAct(m,{t,i});sel=-1;if(mode==='online')pub();render();fx(old);if(mode==='bot')botLater()}
-function doAct(w,a){if(a.t==='play')play(S,w,a.i);else if(a.t==='sk')skill(S,w);else if(a.t==='end')endTurn(S,w);
+function doAct(w,a){if(a.t==='play')play(S,w,a.i);else if(a.t==='sk')skill(S,w);else if(a.t==='ult')ult(S,w);else if(a.t==='end')endTurn(S,w);
 else if(a.t==='re'&&S.win!=null){const bot=mode==='bot';S=newGame([S.p[0].n,S.p[1].n],[myDeck,bot?botDeck():oppDeck],[myHero,bot?S.p[1].h:oppHero],S.ack,S.sc.slice())}}
 function send(m){try{if(conn&&conn.open){conn.send(m);return true}}catch(e){}return false}
 function pub(){if(S)send({st:S})}
 
 /* ---------- bot ---------- */
-const botDeck=()=>[1,2,3,4,6,8,9,11,12,15,16,18,20,21,23];
+const BOT_DECKS=[[1,1,4,12,12,33,37,40,8,9,18,23,31,41,44],[15,15,16,16,38,17,20,28,8,30,32,23,34,42,26],[8,9,9,10,39,39,27,27,43,11,31,32,33,4,45]];
+const botDeck=()=>BOT_DECKS[Math.floor(Math.random()*BOT_DECKS.length)].slice();
 let botT=0;
 function botLater(){clearTimeout(botT);if(mode==='bot'&&S&&S.win==null&&S.turn===1)botT=setTimeout(botStep,850)}
 function botStep(){if(mode!=='bot'||!S||S.win!=null||S.turn!==1)return;const B=S.p[1],Hm=S.p[0];
-const val=e=>{let s=(e.d||0)*(e.x||1)+(e.d?B.st*(e.x||1):0)+(e.p||0)*1.6+(e.b?e.b*(Hm.hand.length>2?.8:.4):0)+(e.h?Math.min(e.h,B.mx-B.hp):0)+(e.pd?Hm.po*1.5:0)+(e.s?e.s*2.5:0)+(e.dr||0)*2+(e.m||0)*2.5+(e.fz?3:0)+(e.th||0);
- if(e.self&&B.hp<=e.self+6)s=-1;if(e.d&&(e.d+B.st)*(e.x||1)>=Hm.hp+(e.pi?0:Hm.bl))s+=100;return s};
-let best=-1,bs=0;B.hand.forEach((id,i)=>{const c=CARD[id];if(c.c>B.mn)return;const s=val(c.e)+Math.random()*1.5;if(s>bs){bs=s;best=i}});
+const val=(e,el)=>{const bd=baseDmg(B,Hm,e);let s=bd*(e.x||1)+((e.d||e.pb||e.bs)&&bd>0?B.st*(e.x||1):0)+(e.brk?Hm.bl*.9:0)+(e.sb?Hm.bl*1.2:0)+(e.steal&&Hm.hand.length?3:0)+(e.md?e.md*1.5:0)+(e.su?(SUM[e.su].a*1.2+SUM[e.su].b*.8)*SUM[e.su].t*(B.su?.6:1):0)+(e.p||0)*1.6+(e.b?e.b*(Hm.hand.length>2?.8:.4):0)+(e.h?Math.min(e.h,B.mx-B.hp):0)+(e.pd?Hm.po*1.5:0)+(e.s?e.s*2.5:0)+(e.dr||0)*2+(e.m||0)*2.5+(e.fz?3:0)+(e.th||0);
+ if(el&&el===B.ce)s+=4;if(e.self&&B.hp<=e.self+6)s=-1;if(bd>0&&(bd+B.st)*(e.x||1)>=Hm.hp+(e.pi?0:(e.brk?0:Hm.bl)))s+=100;return s};
 const H=HERO[B.h],old=snap();
+if(B.ul>=UL_MAX){ult(S,1);render();fx(old);if(Math.random()<.6)setTimeout(()=>showEmo(1,1),1600);botLater();return}
+let best=-1,bs=0;B.hand.forEach((id,i)=>{const c=CARD[id];if(c.c>B.mn)return;const s=val(c.e,c.el)+Math.random()*1.5;if(s>bs){bs=s;best=i}});
 if(best>=0)play(S,1,best);else if(!B.us&&B.mn>=H.c2&&val(H.e)>0)skill(S,1);else endTurn(S,1);
-render();fx(old);botLater()}
+render();fx(old);
+if(S.win===0&&Math.random()<.8)setTimeout(()=>showEmo(1,0),700);else if(S.win===1)setTimeout(()=>showEmo(1,3),700);
+botLater()}
 
 /* ---------- online (PeerJS) ---------- */
 const PREFIX='sukkarn-duel-v2-';
 function genCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
 const hello=()=>({hello:{r:role,n:myName||(role==='h'?'เจ้าของห้อง':'ผู้ท้าชิง'),deck:myDeck,hero:myHero}});
 function enter(r,c){if(typeof Peer==='undefined'){toast('โหลดระบบออนไลน์ไม่สำเร็จ');return}
-mode='online';role=r;code=c;S=null;opp=null;pending=false;view='wait';render();
+mode='online';role=r;code=c;S=null;opp=null;pending=false;lastEmo=0;view='wait';render();
 const hid=PREFIX+c.toLowerCase();
 try{peer=r==='h'?new Peer(hid):new Peer()}catch(e){toast('เชื่อมต่อไม่ได้');leave();return}
 peer.on('error',e=>{const t=e&&e.type;
@@ -393,15 +550,16 @@ cn.on('data',onData);
 cn.on('close',()=>{if(conn===cn){conn=null;opp=null;render();if(role==='g'&&mode==='online')setTimeout(()=>{if(mode==='online'&&!conn)dial()},2000)}})}
 function onData(m){if(!m||typeof m!=='object')return;
 if(m.full){toast('ห้องนี้เต็มแล้ว');leave();return}
+if(m.emo&&typeof m.emo.q==='number'&&m.emo.q>lastEmo){lastEmo=m.emo.q;if(S)showEmo(1-me(),(m.emo.e|0)%EMO.length);return}
 if(m.hello&&typeof m.hello==='object'){opp={presence:m.hello}}
 if(role==='h'){if(m.hello){const pr=m.hello,d=validDeck(pr.deck),nm=String(pr.n||'ผู้ท้าชิง').slice(0,12);
-  if(!S&&d){oppDeck=d;oppHero=validHero(pr.hero);S=newGame([myName||'เจ้าของห้อง',nm],[myDeck,d],[myHero,oppHero]);view='battle'}
+  if(!S&&d){oppDeck=d;oppHero=validHero(pr.hero);S=newGame([myName||'เจ้าของห้อง',nm],[myDeck,d],[myHero,oppHero]);view='battle';pub();render();fx(null);return}
   pub();render();return}
  const a=m.act;if(S&&a&&typeof a.q==='number'&&a.q>S.ack){const old=snap(),q=a.q;doAct(1,{t:String(a.t),i:a.i|0});S.ack=q;pub();render();fx(old)}return}
 const ns=m.st;
-if(ns&&typeof ns==='object'&&Array.isArray(ns.p)&&ns.p.length===2&&Array.isArray(ns.log)&&Array.isArray(ns.sc)){const old=snap();S=ns;if(S.ack>=myQ)pending=false;if(view==='wait')view='battle';sel=-1;render();fx(old);return}
+if(ns&&typeof ns==='object'&&Array.isArray(ns.p)&&ns.p.length===2&&Array.isArray(ns.log)&&Array.isArray(ns.sc)){const old=snap();S=ns;if(S.ack>=myQ)pending=false;emoOpen=emoOpen&&true;if(view==='wait')view='battle';sel=-1;render();fx(old);return}
 render()}
-function leave(){clearTimeout(botT);const p=peer;peer=null;conn=null;if(p){try{p.destroy()}catch(e){}}S=null;mode=null;role=null;opp=null;pending=false;help=false;hist=false;view='home';render()}
+function leave(){clearTimeout(botT);const p=peer;peer=null;conn=null;if(p){try{p.destroy()}catch(e){}}S=null;mode=null;role=null;opp=null;pending=false;help=false;hist=false;emoOpen=false;view='home';render()}
 
 /* ---------- drag to play ---------- */
 let dg=null;
@@ -417,26 +575,34 @@ app.addEventListener('pointerup',endDrag);app.addEventListener('pointercancel',e
 
 /* ---------- events ---------- */
 app.addEventListener('input',e=>{if(e.target.id==='nm'){myName=e.target.value.trim().slice(0,12);store.set('duel.name',myName)}if(e.target.id==='jc'){e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');const er=document.getElementById('er');if(er&&room)er.textContent=''}});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.a&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.click()}if(e.key==='Escape'&&(hist||help)){hist=help=false;render()}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.a&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.click()}if(e.key==='Escape'&&(hist||help||emoOpen)){hist=help=emoOpen=false;render()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(dragged&&b.dataset.a==='card')return;const a=b.dataset.a,v=b.dataset.v;
 const needDeck=()=>{if(!myDeck){toast('จัดเด็คให้ครบ 15 ใบก่อน');draft=[];view='deck';render();return true}return false};
 switch(a){
 case'hero':myHero=validHero(v);store.set('duel.hero',myHero);render();break;
 case'deck':draft=myDeck?myDeck.slice():[];view='deck';render();window.scrollTo(0,0);break;
-case'pick':{const id=+v,i=draft.indexOf(id);if(i>=0)draft.splice(i,1);else if(draft.length<DECK_N)draft.push(id);else toast('ครบ 15 ใบแล้ว เอาใบอื่นออกก่อน');render();break}
-case'rnd':draft=shuffle(ALL).slice(0,DECK_N);render();break;
+case'pick':{const id=+v,k=countIn(draft,id),y=window.scrollY;
+ if(k<maxCopies(id)&&draft.length<DECK_N)draft.push(id);
+ else if(k>0)draft=draft.filter(x=>x!==id);
+ else toast('ครบ 15 ใบแล้ว เอาใบอื่นออกก่อน');render();window.scrollTo(0,y);break}
+case'cat':dkCat=v;render();break;
+case'rnd':{const pool=[];ALL.forEach(id=>{for(let k=0;k<maxCopies(id);k++)pool.push(id)});draft=[];for(const id of shuffle(pool)){if(draft.length>=DECK_N)break;if(countIn(draft,id)<maxCopies(id))draft.push(id)}render();break}
 case'clr':draft=[];render();break;
 case'cancel':view='home';render();break;
 case'save':if(draft.length===DECK_N){myDeck=draft.slice();store.set('duel.deck',myDeck);view='home';render();toast('บันทึกเด็คแล้ว')}break;
 case'host':if(needDeck())return;enter('h',genCode());break;
 case'join':{if(needDeck())return;const c=(document.getElementById('jc').value||'').trim();if(c.length!==4){document.getElementById('er').textContent='ใส่รหัสห้อง 4 ตัว';return}enter('g',c);break}
-case'bot':if(needDeck())return;mode='bot';role=null;S=newGame([myName||'คุณ','บอทฝึกซ้อม'],[myDeck,botDeck()],[myHero,1+Math.floor(Math.random()*5)]);view='battle';sel=-1;render();botLater();break;
+case'bot':if(needDeck())return;mode='bot';role=null;S=newGame([myName||'คุณ','บอทฝึกซ้อม'],[myDeck,botDeck()],[myHero,1+Math.floor(Math.random()*5)]);view='battle';sel=-1;render();
+fx(null);botLater();break;
 case'copy':navigator.clipboard&&navigator.clipboard.writeText(code).then(()=>toast('คัดลอกรหัสแล้ว'),()=>toast('คัดลอกไม่ได้ จดรหัสไว้แทน'));break;
 case'leave':case'quit':leave();break;
 case'help':help=!help;render();break;
 case'hist':hist=!hist;render();break;
+case'emopen':emoOpen=!emoOpen;render();break;
+case'emo':sendEmo(+v);if(view==='battle'&&S&&S.win==null)render();break;
 case'mute':muted=!muted;store.set('duel.mute',muted);au();render();if(!muted)SFX.card();break;
 case'skill':act('sk');break;
+case'ult':act('ult');break;
 case'card':{const i=+v,P=S&&S.p[me()];if(!P||S.turn!==me()||S.win!=null||pending)return;const c=CARD[P.hand[i]];
  if(sel===i){if(P.mn<c.c){toast('มานาไม่พอ');return}act('play',i)}else{sel=i;render();if(P.mn<c.c)toast('มานาไม่พอสำหรับการ์ดนี้')}break}
 case'end':sel=-1;act('end');break;
